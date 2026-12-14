@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunil Shelke — AI Engineer | Generative AI Engineer</title>
+  <meta name="description" content="Interactive Resume &amp; Portfolio of Sunil Shelke — AI Engineer &amp; Generative AI Engineer skilled in RAG, Agentic AI, Text-to-SQL, LangChain, LangGraph, LlamaIndex, and ML." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Interactive Neural Field Background -->
+  <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sunil Shelke Home">
+        <span class="brand-mark">SS</span>
+        <span class="brand-text">
+          <strong>Sunil Shelke</strong>
+          <small>AI &amp; GenAI Engineer</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill" id="cmdTrigger" title="Quick Jump (Ctrl+K)" aria-label="Open Command Palette">
+          <span class="kbd-icon">&#8984;K</span>
+          <span class="hide-sm">Quick Jump</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="openResumeModalBtn">
+          <span>Resume PDF</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Professional Summary Section -->
+    <section id="summary" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Open to AI Engineer / Generative AI Engineer Roles &middot; Hyderabad, India</span>
+          </div>
+
+          <p class="hero-kicker">
+            <span class="mono-tag">&gt;_</span>
+            <span id="roleRotator" class="role-rotator">AI Engineer | Generative AI Engineer</span>
+          </p>
+
+          <h1 class="hero-title">
+            Hi, I&rsquo;m <span class="gradient-text">Sunil Shelke</span>.<br />
+            Building <span class="underline-accent">RAG, Agents &amp; AI</span> systems.
+          </h1>
+
+          <p class="hero-subtitle" id="heroSummary"></p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="openResumeModalBtn2">
+              <span>View Resume PDF</span>
+            </button>
+          </div>
+
+          <div class="hero-links">
+            <button type="button" class="social-chip copy-email-btn" data-email="sunilshelke4803@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>sunilshelke4803@gmail.com</span>
+              <span class="copy-hint">Copy</span>
+            </button>
+
+            <a href="tel:+917887376342" class="social-chip">
+              <span>+91 7887376342</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/sunil-shelke-5a16a7331" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://github.com/sunilshelke7" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>github.com/sunilshelke7</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait Card -->
+        <div class="hero-visual reveal">
+          <div class="portrait-card interactive-portrait" id="portraitCard">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-frame" id="portraitFrame" tabindex="0" role="button" aria-label="Inspect Sunil Shelke photo">
+              <div class="portrait-sheen" id="portraitSheen" aria-hidden="true"></div>
+              <img
+                id="profilePhotoImg"
+                src="assets/sunil-photo.jpg"
+                alt="Sunil Shelke Portrait"
+                onerror="this.onerror=null; this.src='assets/avatar-fallback.svg';"
+              />
+              <div class="portrait-overlay-chips">
+                <span class="float-badge float-top">
+                  <span class="dot-green"></span>
+                  GenAI · RAG · Agentic AI
+                </span>
+                <span class="float-badge float-bottom">
+                  <span class="dot-cyan"></span>
+                  Click to Expand
+                </span>
+              </div>
+            </div>
+
+            <div class="portrait-meta">
+              <div>
+                <strong>Sunil Shelke</strong>
+                <span>AI Engineer &middot; Hyderabad, India</span>
+              </div>
+              <a href="#contact" class="upload-preview-btn">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section (Matches Resume Categories) -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Resume · Technical Skills</span>
+            <h2 class="section-title">Core <span class="gradient-text">Technical Skills</span></h2>
+          </div>
+          <div class="filter-bar" id="skillFilters" role="group" aria-label="Filter skills by category"></div>
+        </div>
+
+        <div class="skills-grid reveal" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section (2 Completed GenAI Projects + ML Project, Interactive Details) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Resume · Projects</span>
+            <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          </div>
+          <p class="section-desc">
+            Two completed Generative AI projects and a Machine Learning application — switch tabs inside each card to inspect the overview, workflow, and measured results.
+          </p>
+        </div>
+
+        <div class="projects-stack" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section (Matches Resume) -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="resume-two-col reveal">
+          <div>
+            <div class="section-head-compact">
+              <span class="eyebrow">Resume · Experience</span>
+              <h2 class="section-title-sm">Work <span class="gradient-text">Experience</span></h2>
+            </div>
+            <div id="experienceList"></div>
+          </div>
+
+          <div id="education">
+            <div class="section-head-compact">
+              <span class="eyebrow">Resume · Education</span>
+              <h2 class="section-title-sm">Academic <span class="gradient-text">Education</span></h2>
+            </div>
+            <div id="educationList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-left">
+            <span class="eyebrow">Get In Touch</span>
+            <h2 class="section-title">Let&rsquo;s build <span class="gradient-text">intelligent AI</span> products.</h2>
+            <p>
+              Open to AI Engineer, Generative AI Engineer, and Python Backend roles. Feel free to reach out by email, phone, LinkedIn, or GitHub.
+            </p>
+
+            <div class="contact-methods">
+              <button type="button" class="contact-item copy-email-btn" data-email="sunilshelke4803@gmail.com">
+                <span class="contact-icon">@</span>
+                <div>
+                  <small>Email (click to copy)</small>
+                  <strong>sunilshelke4803@gmail.com</strong>
+                </div>
+              </button>
+
+              <a href="tel:+917887376342" class="contact-item">
+                <span class="contact-icon">#</span>
+                <div>
+                  <small>Phone &middot; Hyderabad, India</small>
+                  <strong>+91 7887376342</strong>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/in/sunil-shelke-5a16a7331" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span class="contact-icon">in</span>
+                <div>
+                  <small>LinkedIn</small>
+                  <strong>linkedin.com/in/sunil-shelke-5a16a7331</strong>
+                </div>
+              </a>
+
+              <a href="https://github.com/sunilshelke7" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span class="contact-icon">&lt;/&gt;</span>
+                <div>
+                  <small>GitHub</small>
+                  <strong>github.com/sunilshelke7</strong>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" placeholder="Recruiter / Hiring Manager" required />
+            </div>
+            <div class="form-row">
+              <label for="senderTopic">Role or Inquiry</label>
+              <input type="text" id="senderTopic" placeholder="AI Engineer / GenAI Role" required />
+            </div>
+            <div class="form-row">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" rows="4" placeholder="Hi Sunil, we reviewed your resume and GenAI projects..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Send Email</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="copyInquiryBtn">
+                <span>Copy Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear"></span> Sunil Shelke &middot; Hyderabad, India</p>
+      <div class="footer-links">
+        <a href="https://github.com/sunilshelke7/text2sql-GenAI-RAG" target="_blank" rel="noopener noreferrer">Text-to-SQL Repo</a>
+        <a href="https://github.com/sunilshelke7/RAG-QA" target="_blank" rel="noopener noreferrer">RAG Q&amp;A Repo</a>
+        <a href="https://54-91-189-189.sslip.io/" target="_blank" rel="noopener noreferrer">Live RAG Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalProjectBadge"></span>
+          <h3 id="modalProjectTitle"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeProjectModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalProjectBody"></div>
+    </div>
+  </div>
+
+  <!-- Resume PDF Modal -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Resume Document</span>
+          <h3>Sunil Shelke &mdash; Resume PDF</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeResumeModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-toolbar">
+          <span class="mono-pill">Sunil_Shelke_Resume.pdf</span>
+          <div class="pdf-actions">
+            <a href="assets/Sunil_Shelke_Resume.pdf" download class="btn btn-primary btn-sm">Download PDF</a>
+          </div>
+        </div>
+        <div id="pdfViewerContainer" class="pdf-viewer-box">
+          <iframe src="assets/Sunil_Shelke_Resume.pdf" title="Sunil Shelke Resume PDF"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="photoModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-photo">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">AI Engineer &middot; Generative AI Engineer</span>
+          <h3>Sunil Shelke</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closePhotoModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body photo-modal-body">
+        <img src="assets/sunil-photo.jpg" alt="Sunil Shelke" class="lightbox-img" />
+        <div class="photo-modal-caption">
+          <span class="mono-pill">GenAI · RAG · Agentic AI</span>
+          <span class="mono-pill">Odoo ERP · Python · AWS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-cmd">
+      <div class="cmd-input-wrap">
+        <span class="mono-tag">&gt;_</span>
+        <input type="text" id="cmdSearchInput" placeholder="Type a section, project, or action..." autocomplete="off" />
+        <button type="button" class="kbd-esc" id="closeCmdModal">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
