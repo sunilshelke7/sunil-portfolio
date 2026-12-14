@@ -2,7 +2,7 @@
 
 Interactive resume and portfolio website for **Sunil Shelke** — AI Engineer | Generative AI Engineer.
 
-**Live Portfolio:** https://sunilshelke7.github.io/
+**Live Portfolio:** https://sunilshelke7.github.io/sunil-portfolio/
 
 ## Highlights
 - **Skills:** Programming & Databases, GenAI & NLP, Agentic AI, Evaluation, Odoo & ERP, and AI/ML & Engineering.
