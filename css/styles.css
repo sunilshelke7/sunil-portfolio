@@ -1904,6 +1904,22 @@ code {
   gap: 10px;
 }
 
+.contact-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.contact-status.success {
+  color: var(--accent-3);
+  font-weight: 600;
+}
+
+.contact-status.error {
+  color: var(--warning);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

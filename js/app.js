@@ -448,23 +448,90 @@
     }
   });
 
-  // ---------- Contact Form ----------
-  $("#contactForm")?.addEventListener("submit", (e) => {
+  // ---------- Contact Form (Direct Delivery to Sunil + Mailto Fallback) ----------
+  const contactForm = $("#contactForm");
+  const sendMailBtn = $("#sendMailBtn");
+  const contactStatus = $("#contactStatus");
+
+  contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = $("#senderName").value.trim();
+    const email = $("#senderEmail").value.trim();
     const topic = $("#senderTopic").value.trim();
     const msg = $("#senderMessage").value.trim();
-    const subject = encodeURIComponent(`[Portfolio Inquiry] ${topic} — from ${name}`);
-    const body = encodeURIComponent(`Hi Sunil,\n\n${msg}\n\nBest regards,\n${name}`);
-    window.location.href = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
-    showToast("Opening your email client...");
+    const subjectText = `[Portfolio Inquiry] ${topic} — from ${name}`;
+
+    const triggerMailtoFallback = () => {
+      const subject = encodeURIComponent(subjectText);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+      window.location.href = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
+      showToast("Opening your email client...");
+    };
+
+    if (!window.location.protocol.startsWith("http")) {
+      triggerMailtoFallback();
+      return;
+    }
+
+    if (sendMailBtn) {
+      sendMailBtn.disabled = true;
+      sendMailBtn.querySelector("span").textContent = "Sending...";
+    }
+    if (contactStatus) {
+      contactStatus.className = "contact-status";
+      contactStatus.textContent = `Sending message to ${data.profile.email}...`;
+    }
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(data.profile.email)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          topic,
+          message: msg,
+          _subject: subjectText,
+          _template: "table",
+          _captcha: "false"
+        })
+      });
+
+      const result = await res.json().catch(() => ({}));
+      if (res.ok && result.success !== "false") {
+        contactForm.reset();
+        if (contactStatus) {
+          contactStatus.className = "contact-status success";
+          contactStatus.textContent = `Sent directly to ${data.profile.email}!`;
+        }
+        showToast("Message sent to Sunil!");
+      } else {
+        throw new Error(result.message || "Delivery failed");
+      }
+    } catch {
+      if (contactStatus) {
+        contactStatus.className = "contact-status error";
+        contactStatus.textContent = "Direct send unavailable — opening your email app instead.";
+      }
+      triggerMailtoFallback();
+    } finally {
+      if (sendMailBtn) {
+        sendMailBtn.disabled = false;
+        sendMailBtn.querySelector("span").textContent = "Send Email";
+      }
+    }
   });
 
   $("#copyInquiryBtn")?.addEventListener("click", async () => {
     const name = $("#senderName").value.trim() || "Hiring Team";
+    const email = $("#senderEmail").value.trim() || "Not provided";
     const topic = $("#senderTopic").value.trim() || "AI Engineer Opportunity";
     const msg = $("#senderMessage").value.trim() || "Would love to connect regarding your AI portfolio.";
-    const formatted = `To: ${data.profile.email}\nSubject: ${topic} (${name})\n\n${msg}`;
+    const formatted = `To: ${data.profile.email}\nFrom: ${name} (${email})\nSubject: ${topic}\n\n${msg}`;
     try {
       await navigator.clipboard.writeText(formatted);
       showToast("Message copied to clipboard!");
